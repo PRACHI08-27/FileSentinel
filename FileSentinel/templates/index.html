@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure File Storage System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>FileSentinel</h1>
+        <p>Upload a file to Securely Store by generating hashes, encrypt, decrypt, verify integrity, check malware</p>
+
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="file">
+            <br><br>
+
+            <button type="submit" name="action" value="secure">Secure Store</button>
+            <button type="submit" name="action" value="malware">Check Malware</button>
+
+            <br><br>
+
+            <input type="text" name="secret_key" placeholder="Enter Secret Key for Decryption">
+            <br><br>
+            <button type="submit" name="action" value="decrypt">Decrypt File</button>
+
+            <br><br>
+
+            <input type="text" name="file_id_input" placeholder="Enter File ID for Integrity Check (FileID-Secret for detailed comparison)">
+            <br><br>
+            <button type="submit" name="action" value="integrity">Check Integrity</button>
+        </form>
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        <div class="result-box">
+          {% if file_name %}
+            <p><strong>File Name:</strong> {{ file_name }}</p>
+          {% endif %}
+      
+          {% if malware_result %}
+            <p><strong>Malware Detection:</strong> {{ malware_result }}</p>
+          {% endif %}
+      
+          {% if diff_text %}
+            <div>
+              <p><strong>Diff:</strong></p>
+              <pre class="diff">{{ diff_text }}</pre>
+            </div>
+          {% endif %}
+      
+          {% if threat_intention %}
+            <div>
+              <p><strong>Threat Intention:</strong></p>
+              <p class="threat">{{ threat_intention }}</p>
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+
+        {% if success %}
+            <p class="success">{{ success }}</p>
+
+            <div class="result-box">
+
+                {% if file_name %}
+                    <p><strong>File Name:</strong> {{ file_name }}</p>
+                {% endif %}
+
+                {% if file_id %}
+                    <p><strong>File ID:</strong> {{ file_id }}</p>
+                {% endif %}
+
+                {% if sha256 %}
+                    <p><strong>SHA-256:</strong> {{ sha256 }}</p>
+                {% endif %}
+
+                {% if sha512 %}
+                    <p><strong>SHA-512:</strong> {{ sha512 }}</p>
+                {% endif %}
+
+                {% if encrypted_file %}
+                    <p><strong>Encrypted File Saved At:</strong> {{ encrypted_file }}</p>
+                {% endif %}
+
+                {% if secret_key %}
+                    <p><strong>Secret Key:</strong> {{ secret_key }}</p>
+                {% endif %}
+
+                {% if decrypted_file %}
+                    <p><strong>Decrypted File Saved At:</strong> {{ decrypted_file }}</p>
+                {% endif %}
+
+                {% if malware_result %}
+                    <p><strong>Malware Detection:</strong> {{ malware_result }}</p>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
